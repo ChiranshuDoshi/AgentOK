@@ -14,7 +14,7 @@ test("capture uses the frozen quote and returns the same simulated receipt on re
   assert.throws(() => store.claimChallenge(purchase.id, "approver"), /fresh approval/);
   assert.throws(() => store.approve(other.id, claimed), /changed or expired/);
   assert.throws(() => store.approve(purchase.id, { ...claimed, challenge: "modified" }), /changed or expired/);
-  purchase.amountMinor = 1;
+  assert(Reflect.set(purchase, "amountMinor", 1));
   store.approve(purchase.id, claimed);
   const receipt = store.capture(purchase.id);
   assert.equal(receipt.amountMinor, 4290);
