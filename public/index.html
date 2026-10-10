@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>AgentOK · Purchase review</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/browser.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap bar-content">
+        <span class="wordmark"><span class="mark" aria-hidden="true">✓</span> AgentOK</span>
+        <span class="mode">Mock payments</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>Purchase review</h1>
+        <p>Review the merchant and exact total before approving an agent purchase with your passkey.</p>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <section id="setup" class="panel" hidden>
+        <h2>Open reviewer session</h2>
+        <form id="setup-form">
+          <label for="code">One-time setup code from the server terminal</label>
+          <div class="form-row">
+            <input id="code" name="code" type="password" required autocomplete="off" spellcheck="false">
+            <button type="submit">Continue</button>
+          </div>
+        </form>
+      </section>
+      <section id="enroll" class="panel" hidden>
+        <h2>Enroll your passkey</h2>
+        <p>Use your device’s passkey prompt to set up purchase approvals.</p>
+        <button id="register" type="button">Enroll passkey</button>
+      </section>
+      <section id="review" hidden>
+        <div class="section-head">
+          <h2>Requests</h2>
+          <button id="refresh" class="secondary" type="button">Refresh</button>
+        </div>
+        <p id="empty" class="panel" hidden>No purchases yet. Run the Python agent to submit a request.</p>
+        <div id="purchases"></div>
+      </section>
+    </main>
+    <template id="purchase-template">
+      <article class="panel purchase">
+        <div class="purchase-head">
+          <div>
+            <h3 class="item"></h3>
+            <p class="reference"></p>
+          </div>
+          <span class="status"></span>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Merchant</dt>
+            <dd class="merchant"></dd>
+            <dd class="merchant-id"></dd>
+          </div>
+          <div>
+            <dt>Total</dt>
+            <dd class="amount"></dd>
+          </div>
+        </dl>
+        <p class="expiry"></p>
+        <p class="receipt" hidden></p>
+        <div class="actions" hidden>
+          <button class="approve" type="button">Approve with passkey</button>
+          <button class="deny secondary" type="button">Deny</button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
