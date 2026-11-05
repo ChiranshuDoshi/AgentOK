@@ -5,7 +5,9 @@
   "description": "Passkey approval for mocked agent purchases",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "tsc --noEmit && esbuild src/browser.ts --bundle --format=esm --outfile=dist/browser.js",
     "start": "node src/server.ts",
@@ -20,7 +22,7 @@
   "devDependencies": {
     "@types/express": "^5.0.3",
     "@types/node": "^24.0.0",
-    "esbuild": "^0.27.0",
+    "esbuild": "^0.28.2",
     "playwright": "1.61.1",
     "typescript": "~5.9.3"
   }
